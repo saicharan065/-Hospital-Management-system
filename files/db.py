@@ -1,7 +1,7 @@
 from pymongo import MongoClient
 
 # Connect to MongoDB (local instance)
-client = MongoClient("mongodb://localhost:27017/")
+client = MongoClient("mongodb://127.0.0.1:27017/")
 
 # Database
 db = client["hospital_db"]
