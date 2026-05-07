@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – Hospital Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="brand" href="{{ url_for('index') }}">🏥 <span>Hospital</span> Management</a>
+  <div class="nav-links">
+    <a href="{{ url_for('index') }}" class="active">Dashboard</a>
+    <a href="{{ url_for('add_patient_route') }}">Add Patient</a>
+    <a href="{{ url_for('view_patient_route') }}">Patients</a>
+    <a href="{{ url_for('add_doctor_route') }}">Add Doctor</a>
+    <a href="{{ url_for('view_doctor_route') }}">Doctors</a>
+    <a href="{{ url_for('book_route') }}">Book</a>
+    <a href="{{ url_for('view_appointments_route') }}">Appointments</a>
+    <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="page-header">
+    <div>
+      <h2>📊 Dashboard</h2>
+      <p>Welcome back, {{ session.user }}! Here's today's overview.</p>
+    </div>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="stats-grid">
+    <div class="stat-card blue">
+      <div class="stat-icon">🧑‍⚕️</div>
+      <div class="stat-info">
+        <div class="value">{{ total_patients }}</div>
+        <div class="label">Total Patients</div>
+      </div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-icon">👨‍⚕️</div>
+      <div class="stat-info">
+        <div class="value">{{ total_doctors }}</div>
+        <div class="label">Total Doctors</div>
+      </div>
+    </div>
+    <div class="stat-card amber">
+      <div class="stat-icon">📅</div>
+      <div class="stat-info">
+        <div class="value">{{ total_appointments }}</div>
+        <div class="label">Appointments</div>
+      </div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <div class="value">{{ scheduled }}</div>
+        <div class="label">Scheduled Today</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK ACTIONS -->
+  <div class="card">
+    <div class="card-header">⚡ Quick Actions</div>
+    <div class="card-body">
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+        <a href="{{ url_for('add_patient_route') }}"      class="btn btn-primary">➕ Add Patient</a>
+        <a href="{{ url_for('add_doctor_route') }}"       class="btn btn-success">➕ Add Doctor</a>
+        <a href="{{ url_for('book_route') }}"             class="btn btn-warning">📅 Book Appointment</a>
+        <a href="{{ url_for('view_appointments_route') }}" class="btn btn-secondary">📋 View Appointments</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

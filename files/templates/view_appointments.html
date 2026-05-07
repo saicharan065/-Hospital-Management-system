@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Appointments</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="brand" href="{{ url_for('index') }}">🏥 <span>Hospital</span> Management</a>
+  <div class="nav-links">
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <a href="{{ url_for('add_patient_route') }}">Add Patient</a>
+    <a href="{{ url_for('view_patient_route') }}">Patients</a>
+    <a href="{{ url_for('add_doctor_route') }}">Add Doctor</a>
+    <a href="{{ url_for('view_doctor_route') }}">Doctors</a>
+    <a href="{{ url_for('book_route') }}">Book</a>
+    <a href="{{ url_for('view_appointments_route') }}" class="active">Appointments</a>
+    <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="page-header">
+    <div><h2>📅 All Appointments</h2><p>{{ appointments|length }} appointment(s) in MongoDB</p></div>
+    <a href="{{ url_for('book_route') }}" class="btn btn-primary">➕ Book Appointment</a>
+  </div>
+
+  <div class="card">
+    <div class="card-header">📋 Appointment Records</div>
+    <div class="card-body" style="padding:0">
+      {% if appointments %}
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Specialization</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Reason</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for a in appointments %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td><strong>{{ a.patient_name }}</strong></td>
+              <td>{{ a.doctor_name }}</td>
+              <td><span class="badge badge-info">{{ a.specialization }}</span></td>
+              <td>{{ a.date }}</td>
+              <td>{{ a.time }}</td>
+              <td style="max-width:180px;font-size:0.82rem">{{ a.reason }}</td>
+              <td>
+                {% if a.status == 'Scheduled' %}
+                  <span class="badge badge-success">✅ Scheduled</span>
+                {% elif a.status == 'Cancelled' %}
+                  <span class="badge badge-danger">❌ Cancelled</span>
+                {% else %}
+                  <span class="badge badge-secondary">{{ a.status }}</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if a.status == 'Scheduled' %}
+                <a href="{{ url_for('cancel_appointment_route', appt_id=a._id) }}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Cancel this appointment?')">❌ Cancel</a>
+                {% else %}
+                  <span style="color:#ccc;font-size:0.78rem">—</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <div class="icon">📅</div>
+        <p>No appointments found. <a href="{{ url_for('book_route') }}">Book the first appointment →</a></p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+</body>
+</html>

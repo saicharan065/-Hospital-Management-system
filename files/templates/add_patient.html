@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Patient</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="brand" href="{{ url_for('index') }}">🏥 <span>Hospital</span> Management</a>
+  <div class="nav-links">
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <a href="{{ url_for('add_patient_route') }}" class="active">Add Patient</a>
+    <a href="{{ url_for('view_patient_route') }}">Patients</a>
+    <a href="{{ url_for('add_doctor_route') }}">Add Doctor</a>
+    <a href="{{ url_for('view_doctor_route') }}">Doctors</a>
+    <a href="{{ url_for('book_route') }}">Book</a>
+    <a href="{{ url_for('view_appointments_route') }}">Appointments</a>
+    <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="page-header">
+    <div><h2>➕ Add Patient</h2><p>Register a new patient record in MongoDB</p></div>
+    <a href="{{ url_for('view_patient_route') }}" class="btn btn-secondary">← Back to Patients</a>
+  </div>
+
+  <div class="card">
+    <div class="card-header">🧑‍⚕️ Patient Information</div>
+    <div class="card-body">
+      <form method="POST">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="name" placeholder="e.g. Priya Sharma" required>
+          </div>
+          <div class="form-group">
+            <label>Age *</label>
+            <input type="number" name="age" placeholder="e.g. 35" min="0" max="150" required>
+          </div>
+          <div class="form-group">
+            <label>Gender *</label>
+            <select name="gender" required>
+              <option value="" disabled selected>Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Blood Group *</label>
+            <select name="blood_group" required>
+              <option value="" disabled selected>Select blood group</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" name="phone" placeholder="e.g. 9876543210" required>
+          </div>
+          <div class="form-group">
+            <label>Disease / Condition *</label>
+            <input type="text" name="disease" placeholder="e.g. Hypertension" required>
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1">
+            <label>Address</label>
+            <textarea name="address" placeholder="Street, City, State"></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;display:flex;gap:0.75rem">
+          <button type="submit" class="btn btn-primary">💾 Save Patient</button>
+          <a href="{{ url_for('view_patient_route') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>

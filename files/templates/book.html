@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="brand" href="{{ url_for('index') }}">🏥 <span>Hospital</span> Management</a>
+  <div class="nav-links">
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <a href="{{ url_for('add_patient_route') }}">Add Patient</a>
+    <a href="{{ url_for('view_patient_route') }}">Patients</a>
+    <a href="{{ url_for('add_doctor_route') }}">Add Doctor</a>
+    <a href="{{ url_for('view_doctor_route') }}">Doctors</a>
+    <a href="{{ url_for('book_route') }}" class="active">Book</a>
+    <a href="{{ url_for('view_appointments_route') }}">Appointments</a>
+    <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+  </div>
+</nav>
+
+<div class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="page-header">
+    <div><h2>📅 Book Appointment</h2><p>Schedule a new appointment and store in MongoDB</p></div>
+    <a href="{{ url_for('view_appointments_route') }}" class="btn btn-secondary">← All Appointments</a>
+  </div>
+
+  <div class="card">
+    <div class="card-header">📝 Appointment Details</div>
+    <div class="card-body">
+      {% if not patients or not doctors %}
+        <div class="alert alert-warning">
+          ⚠️ You need at least one patient and one doctor to book an appointment.
+          {% if not patients %}<a href="{{ url_for('add_patient_route') }}">Add a patient</a> | {% endif %}
+          {% if not doctors %}<a href="{{ url_for('add_doctor_route') }}">Add a doctor</a>{% endif %}
+        </div>
+      {% else %}
+      <form method="POST">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Select Patient *</label>
+            <select name="patient_id" required>
+              <option value="" disabled selected>-- Choose Patient --</option>
+              {% for p in patients %}
+              <option value="{{ p._id }}">{{ p.name }} ({{ p.disease }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Select Doctor *</label>
+            <select name="doctor_id" required>
+              <option value="" disabled selected>-- Choose Doctor --</option>
+              {% for d in doctors %}
+              <option value="{{ d._id }}">{{ d.name }} – {{ d.specialization }} (₹{{ "%.0f"|format(d.fee) }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Appointment Date *</label>
+            <input type="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label>Appointment Time *</label>
+            <input type="time" name="time" required>
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1">
+            <label>Reason for Visit *</label>
+            <textarea name="reason" placeholder="Describe the reason for this appointment..." required></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;display:flex;gap:0.75rem">
+          <button type="submit" class="btn btn-primary">📅 Confirm Booking</button>
+          <a href="{{ url_for('view_appointments_route') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+</body>
+</html>
